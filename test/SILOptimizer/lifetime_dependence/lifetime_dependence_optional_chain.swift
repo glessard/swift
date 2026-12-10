@@ -646,6 +646,35 @@ func classLetMethod(_ h: ClassLetHolder) {
   f(h.base?.makeView())
 }
 
+let globalLet: Base? = Base(id: "")
+let globalLetHolder = BaseHolder(base: Base(id: ""))
+let globalLetOuter = Outer(inner: Base(id: ""))
+
+func globalLetChain() {
+  f(globalLet?.view)
+}
+
+func globalLetMethod() {
+  f(globalLet?.makeView())
+}
+
+func globalLetBoundToLet() {
+  let v = globalLet?.view
+  f(v)
+}
+
+func globalLetUsedInChain() {
+  _ = globalLet?.view.isEmpty
+}
+
+func globalLetMember() {
+  f(globalLetOuter.inner?.view)
+}
+
+func globalLetField() {
+  f(globalLetHolder.base.view)
+}
+
 func consumeAfterChain(_ b: inout Base?) {
   f(b?.view)
   _ = consume b

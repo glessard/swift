@@ -14,6 +14,7 @@
 // RUN:   -strict-memory-safety \
 // RUN:   -module-name test \
 // RUN:   -enable-lifetime-resolution \
+// RUN:   -D LIFETIME_RESOLUTION \
 // RUN:   -enable-experimental-feature Lifetimes \
 // RUN:   -enable-experimental-feature AddressableTypes
 
@@ -58,6 +59,9 @@ struct Base {
 
   @_lifetime(borrow self)
   borrowing func makeView() -> View { View(self) }
+
+  @_lifetime(borrow self)
+  borrowing func makeView(_ n: Int) -> View { View(self) }
 
   var throwingView: View {
     @_lifetime(borrow self)
@@ -356,6 +360,16 @@ func consumedInChain(_ b: Base?) -> Bool? {
 func consumedInChainInout(_ b: inout Base?) -> Bool? {
   b?.view.isEmpty
 }
+
+#if !LIFETIME_RESOLUTION
+func mutateBase(_ b: inout Base?) -> Int { 0 }
+
+// The wrapped value is copied when the chain's result is Escapable.
+// -enable-lifetime-resolution reports a conflict.
+func escapableResultArgumentMutation(_ b: inout Base?) -> Bool? {
+  b?.makeView(mutateBase(&b)).isEmpty
+}
+#endif
 
 func copyStep(_ b: Base?) {
   g(b?.view.window)

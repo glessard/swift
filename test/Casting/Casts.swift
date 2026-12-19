@@ -1001,7 +1001,7 @@ CastsTests.test("Recursive AnyHashable") {
 // https://github.com/apple/swift/issues/56987
 #if _runtime(_ObjC)
 CastsTests.test("Do not overuse __SwiftValue")
-.require(.stdlib_5_9)
+.require(.minimumStdlib(.stdlib_5_9))
 .code {
   struct Bar {}
   // This used to succeed because of overeager __SwiftValue

@@ -32,7 +32,7 @@ suite.test("Array.span property")
 }
 
 suite.test("Array.mutableSpan property")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let capacity = 4
@@ -58,7 +58,7 @@ suite.test("ContiguousArray.span property")
 }
 
 suite.test("ContiguousArray.mutableSpan property")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let capacity = 4
@@ -108,7 +108,7 @@ suite.test("KeyValuePairs.span property")
 }
 
 suite.test("ArraySlice.mutableSpan property")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let capacity = 4

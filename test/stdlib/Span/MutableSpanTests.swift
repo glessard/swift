@@ -118,7 +118,7 @@ suite.test("RawSpan from MutableSpan")
 }
 
 suite.test("MutableRawSpan from MutableSpan")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let count = 4
@@ -177,7 +177,7 @@ suite.test("IndexingSubscript")
 }
 
 suite.test("withUnsafeBufferPointer")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   let capacity = 10
   var a = ContiguousArray(0..<10)
   a.withUnsafeMutableBufferPointer {
@@ -215,7 +215,7 @@ suite.test("withUnsafeBytes")
 }
 
 suite.test("withUnsafeMutableBufferPointer")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   let capacity = 10
   var a = Array(0..<capacity)
   guard let i = expectNotNil(a.indices.last) else { return }
@@ -1223,7 +1223,7 @@ suite.test("_consumingExtracting(droppingFirst:) bound checking")
 }
 
 suite.test("MutableSpan from UnsafeMutableBufferPointer")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let capacity = 4
@@ -1315,7 +1315,7 @@ private func send(_: borrowing some Sendable & ~Copyable & ~Escapable) {}
 private struct NCSendable: ~Copyable, Sendable {}
 
 suite.test("Sendability")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   let buffer = UnsafeMutableBufferPointer<NCSendable>.allocate(capacity: 1)
   defer { buffer.deallocate() }
   buffer.initializeElement(at: 0, to: NCSendable())
@@ -1326,7 +1326,7 @@ suite.test("Sendability")
 }
 
 suite.test("init(mutating:)")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let capacity = 4
   var array = ContiguousArray(0..<capacity)
   array.withUnsafeMutableBytes {
@@ -1345,7 +1345,7 @@ suite.test("init(mutating:)")
 
 suite.test("init(mutating:) traps on misaligned pointer")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let buffer = UnsafeMutableRawBufferPointer.allocate(
     byteCount: MemoryLayout<Int>.stride * 2 + 1,
     alignment: MemoryLayout<Int>.alignment
@@ -1366,7 +1366,7 @@ suite.test("init(mutating:) traps on misaligned pointer")
 
 suite.test("init(mutating:) traps on byteCount not multiple of stride")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let buffer = UnsafeMutableRawBufferPointer.allocate(
     byteCount: MemoryLayout<Int>.stride + 1,
     alignment: MemoryLayout<Int>.alignment
@@ -1382,7 +1382,7 @@ suite.test("init(mutating:) traps on byteCount not multiple of stride")
 }
 
 suite.test("init(mutableBytes:)")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let capacity = 4
   var array = ContiguousArray(0..<capacity)
   array.withUnsafeMutableBytes {
@@ -1401,7 +1401,7 @@ suite.test("init(mutableBytes:)")
 
 suite.test("init(mutableBytes:) traps on misaligned pointer")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let buffer = UnsafeMutableRawBufferPointer.allocate(
     byteCount: MemoryLayout<Int>.stride * 2 + 1,
     alignment: MemoryLayout<Int>.alignment
@@ -1422,7 +1422,7 @@ suite.test("init(mutableBytes:) traps on misaligned pointer")
 
 suite.test("init(mutableBytes:) traps on byteCount not multiple of stride")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let buffer = UnsafeMutableRawBufferPointer.allocate(
     byteCount: MemoryLayout<Int>.stride + 1,
     alignment: MemoryLayout<Int>.alignment
@@ -1471,7 +1471,7 @@ suite.test("init(mutableBytes:) with 1-byte elements")
 }
 
 suite.test("safe bytes property")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let capacity = 4
   var array = ContiguousArray(0..<capacity)
   let first = {
@@ -1484,7 +1484,7 @@ suite.test("safe bytes property")
 }
 
 suite.test("safe mutableBytes property")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let capacity = 4
   var array = ContiguousArray(0..<capacity)
   expectEqual(array[0], 0)

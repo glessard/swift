@@ -637,7 +637,9 @@ StdMapTestSuite.test("UnorderedMap.merge(CxxDictionary)") {
   expectEqual(map[4], 7)
 }
 
-StdMapTestSuite.test("MapNonCopyableValue Borrowing Iterators").require(.stdlib_6_4).code {
+StdMapTestSuite.test("MapNonCopyableValue Borrowing Iterators")
+.require(.minimumStdlib(.stdlib_6_4))
+.code {
   guard #available(SwiftStdlib 6.4, *) else { return }
 
   let map = initMapNonCopyableValue()

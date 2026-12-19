@@ -776,7 +776,7 @@ Reflection.test("Name of ObjC class") {
 }
 
 Reflection.test("Name of runtime subclass")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let klass: AnyClass = objc_allocateClassPair(TestArtificialSubclass.self, "RuntimeSubclass", 0)!
   objc_registerClassPair(klass)
   let obj = class_createInstance(klass, 0) as! NSObject

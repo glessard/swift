@@ -23,7 +23,9 @@ import CxxStdlib
 // instead of a single element (like it does for C++ iterators that conform only to `UnsafeCxxInputIterator`).
 var StdVectorBorrowingIteratorTestSuite = TestSuite("StdVectorBorrowingIterator")
 
-StdVectorBorrowingIteratorTestSuite.test("VecOfInt has contiguous iterator").require(.stdlib_6_4).code {
+StdVectorBorrowingIteratorTestSuite.test("VecOfInt has contiguous iterator")
+.require(.minimumStdlib(.stdlib_6_4))
+.code {
     guard #available(SwiftStdlib 6.4, *) else { return }
     let arr : [Int32] = [1, 2, 3, 4, 5]
     let v = Vector(arr)
@@ -39,7 +41,9 @@ StdVectorBorrowingIteratorTestSuite.test("VecOfInt has contiguous iterator").req
     expectEqual(counter, 1)
 }
 
-StdVectorBorrowingIteratorTestSuite.test("VectorOfNonCopyable has contiguous iterator").require(.stdlib_6_4).code {
+StdVectorBorrowingIteratorTestSuite.test("VectorOfNonCopyable has contiguous iterator")
+.require(.minimumStdlib(.stdlib_6_4))
+.code {
     guard #available(SwiftStdlib 6.4, *) else { return }
     let v = makeVectorOfNonCopyable()
     expectEqual(v.size(), 3)

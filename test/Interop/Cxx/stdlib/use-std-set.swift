@@ -193,7 +193,9 @@ StdSetTestSuite.test("SetOfCIntWithCustomComparator") {
 //     expectTrue(s.contains(5))
 }
 
-StdSetTestSuite.test("SetOfCInt Borrowing Iterators").require(.stdlib_6_4).code {
+StdSetTestSuite.test("SetOfCInt Borrowing Iterators")
+.require(.minimumStdlib(.stdlib_6_4))
+.code {
     guard #available(SwiftStdlib 6.4, *) else { return }
 
     let constSet = initSetOfCInt()
@@ -222,7 +224,9 @@ StdSetTestSuite.test("SetOfCInt Borrowing Iterators").require(.stdlib_6_4).code 
     expectEqual(counter, 3)
 }
 
-StdSetTestSuite.test("MultisetOfCInt Borrowing Iterators").require(.stdlib_6_4).code {
+StdSetTestSuite.test("MultisetOfCInt Borrowing Iterators")
+.require(.minimumStdlib(.stdlib_6_4))
+.code {
     guard #available(SwiftStdlib 6.4, *) else { return }
 
     let constSet = initMultisetOfCInt()

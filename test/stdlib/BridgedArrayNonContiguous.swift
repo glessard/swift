@@ -45,7 +45,7 @@ suite.test("Bridged NSArray without direct memory sharing") {
 }
 
 suite.test("Bridged NSArray as Span")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
   
   var arr = (0..<100).map({ _ in NSObject() as AnyObject})

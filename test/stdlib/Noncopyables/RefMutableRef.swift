@@ -58,7 +58,7 @@ extension Optional where Wrapped: ~Copyable {
 let suite = TestSuite("RefMutableRef")
 
 suite.test("Ref")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   guard #available(SwiftStdlib 6.4, *) else { return }
 
   var foo = Foo()
@@ -84,7 +84,7 @@ suite.test("Ref")
 }
 
 suite.test("MutableRef")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   guard #available(SwiftStdlib 6.4, *) else { return }
 
   var x: _? = 123
@@ -112,7 +112,7 @@ suite.test("MutableRef")
 }
 
 suite.test("Sendability")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   guard #available(SwiftStdlib 6.4, *) else { return }
 
   func isSendable<T: ~Copyable & ~Escapable>(_: T.Type) -> Bool { false }
@@ -126,7 +126,7 @@ suite.test("Sendability")
 }
 
 suite.test("BitwiseCopyability")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   guard #available(SwiftStdlib 6.4, *) else { return }
 
   func isBitwiseCopyable<T: ~Copyable & ~Escapable>(_: T.Type) -> Bool { false }

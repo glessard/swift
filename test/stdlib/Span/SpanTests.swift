@@ -451,7 +451,7 @@ suite.test("extracting(droppingFirst:) bound checking")
 }
 
 suite.test("withUnsafeBufferPointer")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   let capacity = 10
   var a = ContiguousArray(0..<10)
   a.withUnsafeMutableBufferPointer {
@@ -672,7 +672,7 @@ private func send(_: some Sendable & ~Escapable) {}
 private struct NCSendable: ~Copyable, Sendable {}
 
 suite.test("Span Sendability")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   let buffer = UnsafeMutableBufferPointer<NCSendable>.allocate(capacity: 1)
   defer { buffer.deallocate() }
   buffer.initializeElement(at: 0, to: NCSendable())
@@ -683,7 +683,7 @@ suite.test("Span Sendability")
 }
 
 suite.test("init(viewing:)")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   let capacity = 4
   let a = ContiguousArray(0..<capacity)
@@ -699,7 +699,7 @@ suite.test("init(viewing:)")
 
 suite.test("init(viewing:) traps on misaligned pointer")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let buffer = UnsafeMutableRawBufferPointer.allocate(
     byteCount: MemoryLayout<Int>.stride * 2 + 1,
     alignment: MemoryLayout<Int>.alignment
@@ -719,7 +719,7 @@ suite.test("init(viewing:) traps on misaligned pointer")
 
 suite.test("init(viewing:) traps on non-stride byteCount")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let buffer = UnsafeMutableRawBufferPointer.allocate(
     byteCount: MemoryLayout<Int>.stride + 1,
     alignment: MemoryLayout<Int>.alignment
@@ -749,7 +749,7 @@ suite.test("init from RawSpan with 1-byte elements")
 }
 
 suite.test("safe bytes property")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let capacity = 4
   let array = ContiguousArray(0..<capacity)
   let bytes = array.span.bytes
@@ -761,7 +761,7 @@ suite.test("safe bytes property")
 }
 
 suite.test("safe bytes round-trip")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let capacity = 4
   let a = ContiguousArray(0..<capacity)
   let span = a.span

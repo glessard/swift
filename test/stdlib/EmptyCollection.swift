@@ -27,7 +27,7 @@ if #available(SwiftStdlib 6.4, *) {
 }
 
 testSuite.test("withContigousStorageIfAvailable")
-.require(.stdlib_6_5).code {
+.require(.minimumStdlib(.stdlib_6_5)).code {
 
   struct W: ~Copyable { let i: Int }
 

@@ -655,7 +655,7 @@ StdSpanTestSuite.test("Span as arg to generic func") {
 }
 
 StdSpanTestSuite.test("Convert between Swift and C++ span types")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   do {
@@ -746,7 +746,7 @@ StdSpanTestSuite.test("Init span from empty buffer") {
 }
 
 StdSpanTestSuite.test("Convert empty Swift span with nil base address")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   do {
@@ -785,7 +785,7 @@ StdSpanTestSuite.test("Convert empty Swift span with nil base address")
 }
 
 StdSpanTestSuite.test("Span(_unsafeCxxSpan:) rejects an oversized count")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let s = initConstSpanWithOversizedCount()
@@ -796,7 +796,7 @@ StdSpanTestSuite.test("Span(_unsafeCxxSpan:) rejects an oversized count")
 }
 
 StdSpanTestSuite.test("MutableSpan(_unsafeCxxSpan:) rejects an oversized count")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let s = initSpanWithOversizedCount()
@@ -807,7 +807,7 @@ StdSpanTestSuite.test("MutableSpan(_unsafeCxxSpan:) rejects an oversized count")
 }
 
 StdSpanTestSuite.test("CxxSpan conforms to CxxIterable")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   guard #available(SwiftStdlib 6.4, *) else { return }
 
   let s = initSpan()
@@ -827,7 +827,7 @@ StdSpanTestSuite.test("CxxSpan conforms to CxxIterable")
 }
 
 StdSpanTestSuite.test("CxxSpan of noncopyable conforms to CxxIterable")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   guard #available(SwiftStdlib 6.4, *) else { return }
 
   let s = makeSpanOfNonCopyable()
@@ -847,7 +847,7 @@ StdSpanTestSuite.test("CxxSpan of noncopyable conforms to CxxIterable")
 }
 
 StdSpanTestSuite.test("Borrowing for loop")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   guard #available(SwiftStdlib 6.4, *) else { return }
 
   let span = makeSpanOfNonCopyable()

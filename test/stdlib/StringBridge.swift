@@ -78,7 +78,7 @@ StringBridgeTests.test("Constant NSString New SPI") {
 }
 
 StringBridgeTests.test("Shared String SPI")
-  .require(.stdlib_6_2)
+  .require(.minimumStdlib(.stdlib_6_2))
   .code {
     guard #available(SwiftStdlib 6.2, *) else { return }
     func test(literal: String, isASCII: Bool) {
@@ -124,7 +124,7 @@ func expectRejectsNonTerminated(_ contents: [UInt8], isASCII: Bool) {
 }
 
 StringBridgeTests.test("Shared String SPI/rejects non-terminated buffer/ASCII")
-  .require(.stdlib_6_2)
+  .require(.minimumStdlib(.stdlib_6_2))
   .code {
     guard #available(SwiftStdlib 6.2, *) else { return }
     expectRejectsNonTerminated(
@@ -134,7 +134,7 @@ StringBridgeTests.test("Shared String SPI/rejects non-terminated buffer/ASCII")
 }
 
 StringBridgeTests.test("Shared String SPI/rejects non-terminated buffer/UTF8")
-  .require(.stdlib_6_2)
+  .require(.minimumStdlib(.stdlib_6_2))
   .code {
     guard #available(SwiftStdlib 6.2, *) else { return }
     // Valid UTF-8, so the missing terminator is the only reason to reject it

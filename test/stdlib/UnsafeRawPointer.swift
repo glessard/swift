@@ -64,7 +64,7 @@ UnsafeMutableRawPointerExtraTestSuite.test("initializeMemory") {
 }
 
 UnsafeMutableRawPointerExtraTestSuite.test("initializeMemorySingleElement")
-.require(.stdlib_5_8)
+.require(.minimumStdlib(.stdlib_5_8))
 .code {
   Missile.missilesLaunched = 0
   let p1 = UnsafeMutableRawPointer.allocate(
@@ -128,7 +128,7 @@ UnsafeMutableRawPointerExtraTestSuite.test("load/store") {
 }
 
 UnsafeMutableRawPointerExtraTestSuite.test("load.unaligned")
-.require(.stdlib_5_7)
+.require(.minimumStdlib(.stdlib_5_7))
 .code {
   guard #available(SwiftStdlib 5.7, *) else { return }
   var data: [UInt8] = [0x0, 0x0, 0x0, 0xff, 0xff, 0xff, 0xff, 0x0]
@@ -171,7 +171,7 @@ UnsafeMutableRawPointerExtraTestSuite.test("load.invalid.mutable")
 }
 
 UnsafeMutableRawPointerExtraTestSuite.test("store.unaligned")
-.require(.stdlib_5_7)
+.require(.minimumStdlib(.stdlib_5_7))
 .code {
   let count = MemoryLayout<UInt>.stride * 2
   let p1 = UnsafeMutableRawPointer.allocate(
@@ -204,7 +204,7 @@ UnsafeMutableRawPointerExtraTestSuite.test("store.invalid")
 .require(.crashTesting)
 .skip(.custom({ !_isDebugAssertConfiguration() },
               reason: "This tests a debug precondition.."))
-.require(.stdlib_5_7)
+.require(.minimumStdlib(.stdlib_5_7))
 .code {
   Missile.missilesLaunched = 0
   let m = Missile(0)

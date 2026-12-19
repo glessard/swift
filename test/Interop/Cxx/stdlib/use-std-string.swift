@@ -621,7 +621,9 @@ StdStringTestSuite.test("pass as a default argument") {
 }
 #endif
 
-StdStringTestSuite.test("std.string to span").require(.stdlib_6_2).code {
+StdStringTestSuite.test("std.string to span")
+.require(.minimumStdlib(.stdlib_6_2))
+.code {
     guard #available(SwiftStdlib 6.2, *) else { return }
 
     let s = std.string("abc")

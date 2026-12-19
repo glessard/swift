@@ -20,7 +20,7 @@ var suite = TestSuite("StringUTF8StorageProperty")
 defer { runAllTests() }
 
 suite.test("Span from Small String")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   var s = "123456789".utf8
@@ -42,7 +42,7 @@ suite.test("Span from Small String")
 }
 
 suite.test("Span from Large Native String")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let s = "A long string that is altogether not smol.".utf8
@@ -58,7 +58,7 @@ suite.test("Span from Large Native String")
 }
 
 suite.test("Span from Small String's Substring")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let s = "A small string.".dropFirst(8).utf8
@@ -74,7 +74,7 @@ suite.test("Span from Small String's Substring")
 }
 
 suite.test("Span from Large Native String's Substring")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let t = "A long string that is altogether not smol."
@@ -91,7 +91,7 @@ suite.test("Span from Large Native String's Substring")
 }
 
 suite.test("Span from String.utf8Span")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let s = String(200)
@@ -106,7 +106,7 @@ suite.test("Span from String.utf8Span")
 }
 
 suite.test("UTF8Span from Span")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let s = String(200).utf8
@@ -118,7 +118,7 @@ suite.test("UTF8Span from Span")
 }
 
 suite.test("Span from Substring.utf8Span")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let s = String(22000).dropFirst().dropLast()

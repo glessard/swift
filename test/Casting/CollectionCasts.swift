@@ -273,7 +273,9 @@ ArrayCasts.testSync("Funtion Conversion: add isolation") {
   expectNil(d)
 }
 
-ArrayCasts.test("Funtion Conversion: as @isolated(any)").require(.stdlib_6_0).code {
+ArrayCasts.test("Funtion Conversion: as @isolated(any)")
+.require(.minimumStdlib(.stdlib_6_0))
+.code {
   guard #available(SwiftStdlib 6.0, *) else { return }
   typealias X = [@MainActor @Sendable () -> Int]
   typealias Y = [@isolated(any) () -> Int]
@@ -1070,7 +1072,9 @@ DictionaryCasts.testSync("Funtion Conversion: add isolation") {
   expectNil(d)
 }
 
-DictionaryCasts.test("Funtion Conversion: as @isolated(any)").require(.stdlib_6_0).code {
+DictionaryCasts.test("Funtion Conversion: as @isolated(any)")
+.require(.minimumStdlib(.stdlib_6_0))
+.code {
   guard #available(SwiftStdlib 6.0, *) else { return }
   typealias X = [String: @MainActor @Sendable () -> Int]
   typealias Y = [String: @isolated(any) () -> Int]

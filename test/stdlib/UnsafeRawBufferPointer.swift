@@ -582,7 +582,7 @@ UnsafeRawBufferPointerTestSuite.test("load.invalid")
 }
 
 UnsafeRawBufferPointerTestSuite.test("load.unaligned")
-.require(.stdlib_5_7)
+.require(.minimumStdlib(.stdlib_5_7))
 .code {
   guard #available(SwiftStdlib 5.7, *) else { return }
   var data: [UInt8] = [0, 0, 0, .max, .max, .max, .max, 0]
@@ -623,7 +623,7 @@ UnsafeRawBufferPointerTestSuite.test("store.after")
 }
 
 UnsafeRawBufferPointerTestSuite.test("store.unaligned")
-.require(.stdlib_5_7)
+.require(.minimumStdlib(.stdlib_5_7))
 .code {
   let count = MemoryLayout<UInt>.stride * 2
   let p1 = UnsafeMutableRawBufferPointer.allocate(
@@ -650,7 +650,7 @@ UnsafeRawBufferPointerTestSuite.test("store.invalid")
 .require(.crashTesting)
 .skip(.custom({ !_isDebugAssertConfiguration() }, // require debugAssert
               reason: "This tests a debug precondition.."))
-.require(.stdlib_5_7)
+.require(.minimumStdlib(.stdlib_5_7))
 .code {
   let t = "Text that is longer than fits in a small String."
   let p1 = UnsafeMutableRawPointer.allocate(

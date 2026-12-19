@@ -42,7 +42,7 @@ private struct Padded: BitwiseCopyable {
 }
 
 suite.test("Initializer from MutableSpan")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   var array = [0, 1, 2].map({ Padded(storage: (Int64($0), Int8($0))) })
@@ -232,7 +232,7 @@ suite.test("unsafeLoadUnaligned(as:)")
 }
 
 suite.test("storeBytes(of:as:)")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   let padded = Padded(storage: (8, 1))
 
   let count = 4
@@ -248,7 +248,7 @@ suite.test("storeBytes(of:as:)")
 }
 
 suite.test("storeBytes(of:as:) safe")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var array = ContiguousArray(repeating: UInt8.zero, count: 32)
   var span = array.mutableSpan
@@ -264,7 +264,7 @@ suite.test("storeBytes(of:as:) safe")
 }
 
 suite.test("storeBytes(of:as:) unsafe")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var array = ContiguousArray(
     repeating: UInt8.zero, count: MemoryLayout<Padded>.stride
@@ -279,7 +279,7 @@ suite.test("storeBytes(of:as:) unsafe")
 }
 
 suite.test("storeBytes(repeating:count:as:) safe")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var array = ContiguousArray(
     repeating: UInt8.zero, count: 8 * MemoryLayout<UInt16>.stride
@@ -296,7 +296,7 @@ suite.test("storeBytes(repeating:count:as:) safe")
 }
 
 suite.test("storeBytes(repeating:count:as:) count zero")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var array = ContiguousArray<UInt8>([0xaa, 0xbb])
   var span = array.mutableSpan
@@ -308,7 +308,7 @@ suite.test("storeBytes(repeating:count:as:) count zero")
 
 suite.test("storeBytes(repeating:count:as:) negative count")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var array = ContiguousArray(repeating: UInt8.zero, count: 16)
   var span = array.mutableSpan
@@ -318,7 +318,7 @@ suite.test("storeBytes(repeating:count:as:) negative count")
 }
 
 suite.test("storeBytes(repeating:count:as:) unsafe")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   let count = 3
   var array = ContiguousArray(
@@ -1177,7 +1177,7 @@ suite.test("_consumingExtracting(droppingFirst:) bound checking")
 }
 
 suite.test("MutableRawSpan from UnsafeMutableRawBufferPointer")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let capacity = 4
@@ -1200,7 +1200,7 @@ suite.test("MutableRawSpan from UnsafeMutableRawBufferPointer")
 }
 
 suite.test("init(mutating:)")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var array = ContiguousArray(0..<4)
   var mutableSpan = array.mutableSpan
@@ -1213,7 +1213,7 @@ suite.test("init(mutating:)")
 }
 
 suite.test("init(elements:)")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var array = ContiguousArray<UInt32>([0xaa, 0xbb, 0xcc])
   let bytes = MutableRawSpan(elements: array.mutableSpan)
@@ -1223,7 +1223,7 @@ suite.test("init(elements:)")
 }
 
 suite.test("MutableRawSpan subscript")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var array = ContiguousArray<UInt8>([10, 20, 30, 40])
   var mutableSpan = array.mutableSpan
@@ -1237,7 +1237,7 @@ suite.test("MutableRawSpan subscript")
 
 suite.test("MutableRawSpan subscript bounds underflow")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var array = ContiguousArray<UInt8>([10, 20, 30, 40])
   var mutableSpan = array.mutableSpan
@@ -1248,7 +1248,7 @@ suite.test("MutableRawSpan subscript bounds underflow")
 
 suite.test("MutableRawSpan subscript bounds overflow")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var array = ContiguousArray<UInt8>([10, 20, 30, 40])
   var mutableSpan = array.mutableSpan
@@ -1258,7 +1258,7 @@ suite.test("MutableRawSpan subscript bounds overflow")
 }
 
 suite.test("MutableRawSpan unchecked subscript")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var array = ContiguousArray<UInt8>([10, 20, 30, 40])
   var mutableSpan = array.mutableSpan
@@ -1270,7 +1270,7 @@ suite.test("MutableRawSpan unchecked subscript")
 }
 
 suite.test("MutableRawSpan safe loading with ByteOrder")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   guard #available(SwiftStdlib 6.4, *) else { expectTrue(false); return }
 
   var array = ContiguousArray<UInt8>(repeating: 0, count: 8)
@@ -1291,7 +1291,7 @@ suite.test("MutableRawSpan safe loading with ByteOrder")
 }
 
 suite.test("MutableRawSpan storeBytes with ByteOrder")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   guard #available(SwiftStdlib 6.4, *) else { expectTrue(false); return }
 
   var array = ContiguousArray<UInt8>(repeating: 0, count: 8)
@@ -1312,7 +1312,7 @@ suite.test("MutableRawSpan storeBytes with ByteOrder")
 }
 
 suite.test("MutableRawSpan storeBytes repeating with ByteOrder")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   guard #available(SwiftStdlib 6.4, *) else { expectTrue(false); return }
 
   var array = ContiguousArray<UInt8>(repeating: 0, count: 8)
@@ -1398,7 +1398,7 @@ suite.test("init(bytesOf:) from value: compare with indirect approach")
 private func send(_: borrowing some Sendable & ~Copyable & ~Escapable) {}
 
 suite.test("MutableRawSpan Sendability")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   let buffer = UnsafeMutableRawBufferPointer.allocate(byteCount: 1, alignment: 2)
   defer { buffer.deallocate() }
 

@@ -64,7 +64,7 @@ suite.test("CollectionOfOne.span stride test")
 }
 
 suite.test("CollectionOfOne.mutableSpan property (simple)")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   var c = CollectionOfOne(Int.random(in: 0..<100000))
@@ -105,7 +105,7 @@ suite.test("InlineArray.span property (String)")
 }
 
 suite.test("InlineArray.span property (empty, aligned)")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let empty: InlineArray<0, Padded> = []
@@ -115,7 +115,7 @@ suite.test("InlineArray.span property (empty, aligned)")
 }
 
 suite.test("InlineArray.mutableSpan property")
-.require(.stdlib_6_2).code
+.require(.minimumStdlib(.stdlib_6_2)).code
 {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
@@ -129,7 +129,7 @@ suite.test("InlineArray.mutableSpan property")
 }
 
 suite.test("InlineArray.mutableSpan property (String)")
-.require(.stdlib_6_2).code
+.require(.minimumStdlib(.stdlib_6_2)).code
 {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
@@ -143,7 +143,7 @@ suite.test("InlineArray.mutableSpan property (String)")
 }
 
 suite.test("InlineArray.mutableSpan property (empty, aligned)")
-.require(.stdlib_6_2).code
+.require(.minimumStdlib(.stdlib_6_2)).code
 {
   guard #available(SwiftStdlib 6.2, *) else { return }
 

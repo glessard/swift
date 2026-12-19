@@ -318,7 +318,7 @@ SubstringTests.test("Substring.base") {
 }
 
 SubstringTests.test("isTriviallyIdentical(to:) small ascii")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   guard #available(SwiftStdlib 6.4, *) else { return }
 
   let a = "Hello"
@@ -373,7 +373,7 @@ SubstringTests.test("isTriviallyIdentical(to:) small ascii")
 }
 
 SubstringTests.test("isTriviallyIdentical(to:) small unicode")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   guard #available(SwiftStdlib 6.4, *) else { return }
 
   let a = "Cafe\u{301}"
@@ -422,7 +422,7 @@ SubstringTests.test("isTriviallyIdentical(to:) small unicode")
 }
 
 SubstringTests.test("isTriviallyIdentical(to:) large ascii")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   guard #available(SwiftStdlib 6.4, *) else { return }
 
   let a = String(repeating: "foo", count: 1000)

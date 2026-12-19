@@ -34,7 +34,7 @@ let strings = [
 
 strings.forEach { expected in
   suite.test("Span from Bridged String Stability: \(expected)")
-  .require(.stdlib_6_2).code {
+  .require(.minimumStdlib(.stdlib_6_2)).code {
     guard #available(SwiftStdlib 6.2, *) else { return }
 
     guard let nss = expectNotNil(NSString(utf8String: expected)) else { return }
@@ -59,7 +59,7 @@ strings.forEach { expected in
 
 strings.forEach { expected in
   suite.test("Span from Bridged String: \(expected)")
-  .require(.stdlib_6_2).code {
+  .require(.minimumStdlib(.stdlib_6_2)).code {
     guard #available(SwiftStdlib 6.2, *) else { return }
 
     guard let nss = expectNotNil(NSString(utf8String: expected)) else { return }
@@ -76,7 +76,7 @@ strings.forEach { expected in
 
 strings.forEach { expected in
   suite.test("UTF8Span from Bridged String: \(expected)")
-  .require(.stdlib_6_2).code {
+  .require(.minimumStdlib(.stdlib_6_2)).code {
     guard #available(SwiftStdlib 6.2, *) else { return }
 
     guard let nss = expectNotNil(NSString(utf8String: expected)) else { return }
@@ -92,7 +92,7 @@ strings.forEach { expected in
 
 strings.forEach { expected in
   suite.test("Span from Bridged String Substring: \(expected)")
-  .require(.stdlib_6_2).code {
+  .require(.minimumStdlib(.stdlib_6_2)).code {
     guard #available(SwiftStdlib 6.2, *) else { return }
 
     guard let nss = expectNotNil(NSString(utf8String: expected)) else { return }
@@ -109,7 +109,7 @@ strings.forEach { expected in
 
   strings.forEach { expected in
     suite.test("UTF8Span from Bridged String Substring: \(expected)")
-    .require(.stdlib_6_2).code {
+    .require(.minimumStdlib(.stdlib_6_2)).code {
       guard #available(SwiftStdlib 6.2, *) else { return }
 
       guard let nss = expectNotNil(NSString(utf8String: expected)) else { return }

@@ -378,7 +378,7 @@ ${SelfName}TestSuite.test("badNilCount")
 }
 
 ${SelfName}TestSuite.test("extracting() functions")
-.require(.stdlib_6_5)
+.require(.minimumStdlib(.stdlib_6_5))
 .code {
   let capacity = 4
 %   if IsRaw:
@@ -425,7 +425,7 @@ ${SelfName}TestSuite.test("extracting() functions")
 }
 
 ${SelfName}TestSuite.test("extracting() bounds checking")
-.require(.stdlib_6_5)
+.require(.minimumStdlib(.stdlib_6_5))
 .require(.crashTesting)
 .crashOutputMatches("${'Byte offset' if IsRaw else 'Index'} out of range")
 .code {
@@ -437,7 +437,7 @@ ${SelfName}TestSuite.test("extracting() bounds checking")
 }
 
 ${SelfName}TestSuite.test("extracting(unchecked:) functions")
-.require(.stdlib_6_5)
+.require(.minimumStdlib(.stdlib_6_5))
 .skip(.custom({ _isStdlibInternalChecksEnabled() }, reason: "Requires a release stdlib."))
 .code {
   let capacity = 32
@@ -468,7 +468,7 @@ ${SelfName}TestSuite.test("extracting(unchecked:) functions")
 }
 
 ${SelfName}TestSuite.test("prefix extracting() functions")
-.require(.stdlib_6_5)
+.require(.minimumStdlib(.stdlib_6_5))
 .code {
   let capacity = 4
 %   if IsRaw:
@@ -506,7 +506,7 @@ ${SelfName}TestSuite.test("prefix extracting() functions")
 }
 
 ${SelfName}TestSuite.test("extracting(first:) bound checking")
-.require(.stdlib_6_5)
+.require(.minimumStdlib(.stdlib_6_5))
 .require(.crashTesting)
 .crashOutputMatches("Can't have a prefix of negative length")
 .code {
@@ -518,7 +518,7 @@ ${SelfName}TestSuite.test("extracting(first:) bound checking")
 }
 
 ${SelfName}TestSuite.test("extracting(droppingLast:) bound checking")
-.require(.stdlib_6_5)
+.require(.minimumStdlib(.stdlib_6_5))
 .require(.crashTesting)
 .crashOutputMatches("Can't drop a negative number of ${'bytes' if IsRaw else 'elements'}")
 .code {
@@ -530,7 +530,7 @@ ${SelfName}TestSuite.test("extracting(droppingLast:) bound checking")
 }
 
 ${SelfName}TestSuite.test("suffix extracting() functions")
-.require(.stdlib_6_5)
+.require(.minimumStdlib(.stdlib_6_5))
 .code {
   let capacity = 4
 %   if IsRaw:
@@ -565,7 +565,7 @@ ${SelfName}TestSuite.test("suffix extracting() functions")
 }
 
 ${SelfName}TestSuite.test("extracting(last:) bound checking")
-.require(.stdlib_6_5)
+.require(.minimumStdlib(.stdlib_6_5))
 .require(.crashTesting)
 .crashOutputMatches("Can't have a suffix of negative length")
 .code {
@@ -577,7 +577,7 @@ ${SelfName}TestSuite.test("extracting(last:) bound checking")
 }
 
 ${SelfName}TestSuite.test("extracting(droppingFirst:) bound checking")
-.require(.stdlib_6_5)
+.require(.minimumStdlib(.stdlib_6_5))
 .require(.crashTesting)
 .crashOutputMatches("Can't drop a negative number of ${'bytes' if IsRaw else 'elements'}")
 .code {

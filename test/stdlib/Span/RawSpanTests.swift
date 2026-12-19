@@ -287,7 +287,7 @@ suite.test("extracting(last:) bound checking")
 }
 
 suite.test("extracting(droppingFirst:) bound checking")
-.require(.stdlib_6_2)
+.require(.minimumStdlib(.stdlib_6_2))
 .require(.crashTesting)
 .crashOutputMatches("Can't drop a negative number of bytes", when: _isDebugAssertConfiguration())
 .code {
@@ -361,7 +361,7 @@ suite.test("byteOffsets(of:)")
 private func send(_: borrowing some Sendable & ~Copyable & ~Escapable) {}
 
 suite.test("RawSpan Sendability")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   let buffer = UnsafeMutableRawBufferPointer.allocate(byteCount: 1, alignment: 2)
   defer { buffer.deallocate() }
 
@@ -370,7 +370,7 @@ suite.test("RawSpan Sendability")
 }
 
 suite.test("RawSpan safe loading")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   let array = ContiguousArray(repeating: UInt8.zero, count: 64)
   let bytes = array.span.bytes
@@ -387,7 +387,7 @@ suite.test("RawSpan safe loading")
 
 suite.test("RawSpan safe loading bounds underflow")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   let array = ContiguousArray(repeating: UInt8.zero, count: 64)
   let bytes = array.span.bytes
@@ -398,7 +398,7 @@ suite.test("RawSpan safe loading bounds underflow")
 
 suite.test("RawSpan safe loading bounds overflow")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   let array = ContiguousArray(repeating: UInt8.zero, count: 64)
   let bytes = array.span.bytes
@@ -408,7 +408,7 @@ suite.test("RawSpan safe loading bounds overflow")
 }
 
 suite.test("RawSpan safe loading with ByteOrder")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   guard #available(SwiftStdlib 6.4, *) else { expectTrue(false); return }
 
   var array = ContiguousArray<UInt8>(repeating: 0, count: 8)
@@ -428,7 +428,7 @@ suite.test("RawSpan safe loading with ByteOrder")
 }
 
 suite.test("RawSpan subscript")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let array: ContiguousArray<UInt8> = [10, 20, 30, 40]
   let bytes = array.span.bytes
   expectEqual(bytes[0], 10)
@@ -438,7 +438,7 @@ suite.test("RawSpan subscript")
 
 suite.test("RawSpan subscript bounds underflow")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let array: ContiguousArray<UInt8> = [10, 20, 30, 40]
   let bytes = array.span.bytes
 
@@ -448,7 +448,7 @@ suite.test("RawSpan subscript bounds underflow")
 
 suite.test("RawSpan subscript bounds overflow")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let array: ContiguousArray<UInt8> = [10, 20, 30, 40]
   let bytes = array.span.bytes
 
@@ -457,7 +457,7 @@ suite.test("RawSpan subscript bounds overflow")
 }
 
 suite.test("RawSpan unchecked subscript")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let array: ContiguousArray<UInt8> = [10, 20, 30, 40]
   let bytes = array.span.bytes.extracting(first: 3)
   expectEqual(unsafe bytes[unchecked: 0], 10)
@@ -465,7 +465,7 @@ suite.test("RawSpan unchecked subscript")
 }
 
 suite.test("RawSpan init(elements:)")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let capacity = 4
   let array = ContiguousArray(0..<capacity)
   let bytes = array.span.bytes
@@ -508,7 +508,7 @@ suite.test("init(bytesOf:) from value: compare with indirect approach")
 }
 
 suite.test("Typed Span")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   let array = ContiguousArray(repeating: UInt64.zero, count: 64)
   let bytes = array.span.bytes
 

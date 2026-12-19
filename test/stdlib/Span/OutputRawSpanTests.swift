@@ -77,7 +77,7 @@ private struct Padded: BitwiseCopyable {
 }
 
 suite.test("Create OutputRawSpan")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let c = 48
@@ -90,7 +90,7 @@ suite.test("Create OutputRawSpan")
 }
 
 suite.test("deinit without relinquishing memory")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let c = 48
@@ -105,7 +105,7 @@ suite.test("deinit without relinquishing memory")
 }
 
 suite.test("basic properties")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   let c = 12
   var array = ContiguousArray(repeating: UInt8.zero, count: c)
@@ -134,7 +134,7 @@ suite.test("basic properties")
 }
 
 suite.test("mutableBytes property")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   var a = Allocation(byteCount: 16)
   a.initialize {
@@ -153,7 +153,7 @@ suite.test("mutableBytes property")
 }
 
 suite.test("append single elements")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   var a = Allocation(byteCount: 48)
   let c = 10
@@ -181,7 +181,7 @@ suite.test("append single elements")
 }
 
 suite.test("initialize buffer with repeated elements")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   var a = Allocation(byteCount: 48)
   let c = UInt8(10)
@@ -201,7 +201,7 @@ suite.test("initialize buffer with repeated elements")
 }
 
 suite.test("deinitialize buffer")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   var a = Allocation(byteCount: 48)
   do {
@@ -221,7 +221,7 @@ suite.test("deinitialize buffer")
 }
 
 suite.test("OutputRawSpan.withUnsafeMutableBytes")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   let c = 49
   var a = Allocation(byteCount: c)
@@ -243,7 +243,7 @@ suite.test("OutputRawSpan.withUnsafeMutableBytes")
 }
 
 suite.test("removeLast(k:)")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   var a = Allocation(byteCount: 16)
   a.initialize {
@@ -260,7 +260,7 @@ suite.test("removeLast(k:)")
 }
 
 suite.test("append one unsafe")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   var a = Allocation(byteCount: 64)
   let p = Padded(storage: (42, 7))
@@ -275,7 +275,7 @@ suite.test("append one unsafe")
 }
 
 suite.test("append one safe")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var a = Allocation(byteCount: 64)
   a.initialize {
@@ -293,7 +293,7 @@ suite.test("append one safe")
 
 suite.test("append one overflow")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var a = Allocation(byteCount: 1)
   a.initialize {
@@ -304,7 +304,7 @@ suite.test("append one overflow")
 }
 
 suite.test("append with ByteOrder")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   guard #available(SwiftStdlib 6.4, *) else { expectTrue(false); return }
 
   var a = Allocation(byteCount: 16)
@@ -320,7 +320,7 @@ suite.test("append with ByteOrder")
 }
 
 suite.test("append repeating unsafe")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   let count = 3
   var a = Allocation(byteCount: count * MemoryLayout<Padded>.stride)
@@ -339,7 +339,7 @@ suite.test("append repeating unsafe")
 }
 
 suite.test("append repeating safe")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var a = Allocation(byteCount: 64)
   a.initialize {
@@ -357,7 +357,7 @@ suite.test("append repeating safe")
 
 suite.test("append repeating negative count")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var a = Allocation(byteCount: 16)
   a.initialize {
@@ -368,7 +368,7 @@ suite.test("append repeating negative count")
 
 suite.test("append repeating overflow")
 .require(.crashTesting)
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   var a = Allocation(byteCount: 16)
   a.initialize {
@@ -379,7 +379,7 @@ suite.test("append repeating overflow")
 }
 
 suite.test("append repeating with ByteOrder")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
   guard #available(SwiftStdlib 6.4, *) else { expectTrue(false); return }
 
   var a = Allocation(byteCount: 16)
@@ -407,7 +407,7 @@ suite.test("append repeating with ByteOrder")
 }
 
 suite.test("subscript getter")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var a = Allocation(byteCount: 16)
   a.initialize {
@@ -422,7 +422,7 @@ suite.test("subscript getter")
 }
 
 suite.test("subscript setter")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var a = Allocation(byteCount: 16)
   a.initialize {
@@ -439,7 +439,7 @@ suite.test("subscript setter")
 
 suite.test("subscript bounds underflow")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var a = Allocation(byteCount: 16)
   a.initialize {
@@ -451,7 +451,7 @@ suite.test("subscript bounds underflow")
 
 suite.test("subscript bounds overflow")
 .require(.crashTesting)
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var a = Allocation(byteCount: 16)
   a.initialize {
@@ -462,7 +462,7 @@ suite.test("subscript bounds overflow")
 }
 
 suite.test("unchecked subscript getter")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var a = Allocation(byteCount: 16)
   a.initialize {
@@ -476,7 +476,7 @@ suite.test("unchecked subscript getter")
 }
 
 suite.test("unchecked subscript setter")
-.require(.stdlib_6_4).code {
+.require(.minimumStdlib(.stdlib_6_4)).code {
 
   var a = Allocation(byteCount: 16)
   a.initialize {
@@ -490,6 +490,6 @@ suite.test("unchecked subscript setter")
 private func send(_: borrowing some Sendable & ~Copyable & ~Escapable) {}
 
 suite.test("OutputRawSpan Sendability")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   send(OutputRawSpan())
 }

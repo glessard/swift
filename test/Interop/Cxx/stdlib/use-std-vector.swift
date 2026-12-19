@@ -187,7 +187,9 @@ StdVectorTestSuite.test("VectorOfString subclass for loop") {
     expectEqual(count, 1)
 }
 
-StdVectorTestSuite.test("VectorOfInt to span").require(.stdlib_6_2).code {
+StdVectorTestSuite.test("VectorOfInt to span")
+.require(.minimumStdlib(.stdlib_6_2))
+.code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let v = Vector([1, 2, 3])
@@ -199,7 +201,9 @@ StdVectorTestSuite.test("VectorOfInt to span").require(.stdlib_6_2).code {
   expectEqual(s[2], 3)
 }
 
-StdVectorTestSuite.test("VectorOfImmortalRefPtr").require(.stdlib_5_8).code {
+StdVectorTestSuite.test("VectorOfImmortalRefPtr")
+.require(.minimumStdlib(.stdlib_5_8))
+.code {
     guard #available(SwiftStdlib 5.8, *) else { return }
 
     var v = VectorOfImmortalRefPtr()
@@ -262,7 +266,9 @@ StdVectorTestSuite.test("VectorOfInt.contains") {
     expectFalse(genericContains(v, 4))
 }
 
-StdVectorTestSuite.test("VectorOfInt borrowing for loop").require(.stdlib_6_4).code {
+StdVectorTestSuite.test("VectorOfInt borrowing for loop")
+.require(.minimumStdlib(.stdlib_6_4))
+.code {
     guard #available(SwiftStdlib 6.4, *) else { return }
     let constArr : [Int32] = [1, 2, 3]
     let constVec = Vector(constArr)
@@ -285,7 +291,9 @@ StdVectorTestSuite.test("VectorOfInt borrowing for loop").require(.stdlib_6_4).c
     expectEqual(counter, 4)
 }
 
-StdVectorTestSuite.test("VectorOfNonCopyable borrowing for loop").require(.stdlib_6_4).code {
+StdVectorTestSuite.test("VectorOfNonCopyable borrowing for loop")
+.require(.minimumStdlib(.stdlib_6_4))
+.code {
     guard #available(SwiftStdlib 6.4, *) else { return }
     let constVec = makeVectorOfNonCopyable()
     let arr : [Int32] = [1, 2, 3]
@@ -313,7 +321,9 @@ func genericIterableUnderestimatedCount<T: Iterable & ~Copyable>(_ s: borrowing 
     return s.underestimatedCount
 }
 
-StdVectorTestSuite.test("VectorOfNonCopyable.underestimatedCount").require(.stdlib_6_4).code {
+StdVectorTestSuite.test("VectorOfNonCopyable.underestimatedCount")
+.require(.minimumStdlib(.stdlib_6_4))
+.code {
     guard #available(SwiftStdlib 6.4, *) else { return }
 
     let v1 = makeVectorOfNonCopyable()

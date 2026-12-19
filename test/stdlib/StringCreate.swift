@@ -148,7 +148,7 @@ let s1 = "Long string containing the characters é, ß, 🦆, and 👨‍👧‍
 let s2 = "Long ascii string with no accented characters (obviously)."
 
 StringCreateTests.test("Validating.utf8")
-.require(.stdlib_6_0)
+.require(.minimumStdlib(.stdlib_6_0))
 .code {
   guard #available(SwiftStdlib 6.0, *) else { return }
 
@@ -179,7 +179,7 @@ StringCreateTests.test("Validating.utf8")
 }
 
 StringCreateTests.test("Validating.utf8.from.int8")
-.require(.stdlib_6_0)
+.require(.minimumStdlib(.stdlib_6_0))
 .code {
   guard #available(SwiftStdlib 6.0, *) else { return }
 
@@ -203,7 +203,7 @@ StringCreateTests.test("Validating.utf8.from.int8")
 }
 
 StringCreateTests.test("Validating.ascii")
-.require(.stdlib_6_0)
+.require(.minimumStdlib(.stdlib_6_0))
 .code {
   guard #available(SwiftStdlib 6.0, *) else { return }
 
@@ -227,7 +227,7 @@ StringCreateTests.test("Validating.ascii")
 }
 
 StringCreateTests.test("Validating.utf16")
-.require(.stdlib_6_0)
+.require(.minimumStdlib(.stdlib_6_0))
 .code {
   guard #available(SwiftStdlib 6.0, *) else { return }
 
@@ -270,7 +270,7 @@ StringCreateTests.test("Validating.utf16")
 }
 
 StringCreateTests.test("UTF16.surrogatePairAtBlockBoundary")
-.require(.stdlib_6_0)
+.require(.minimumStdlib(.stdlib_6_0))
 .code {
   guard #available(SwiftStdlib 6.0, *) else { return }
 
@@ -299,7 +299,7 @@ StringCreateTests.test("UTF16.surrogatePairAtBlockBoundary")
 }
 
 StringCreateTests.test("UTF16.surrogatePairFillsBlock")
-.require(.stdlib_6_0)
+.require(.minimumStdlib(.stdlib_6_0))
 .code {
   guard #available(SwiftStdlib 6.0, *) else { return }
 
@@ -321,7 +321,7 @@ StringCreateTests.test("UTF16.surrogatePairFillsBlock")
 }
 
 StringCreateTests.test("Validating.utf32")
-.require(.stdlib_6_0)
+.require(.minimumStdlib(.stdlib_6_0))
 .code {
   guard #available(SwiftStdlib 6.0, *) else { return }
 

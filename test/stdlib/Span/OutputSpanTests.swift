@@ -67,7 +67,7 @@ struct Allocation<T>: ~Copyable {
 enum MyTestError: Error, Equatable { case error }
 
 suite.test("Create OutputSpan")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let c = 48
@@ -80,7 +80,7 @@ suite.test("Create OutputSpan")
 }
 
 suite.test("deinit without relinquishing memory")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let c = 48
@@ -95,7 +95,7 @@ suite.test("deinit without relinquishing memory")
 }
 
 suite.test("append single elements")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   var a = Allocation(of: 48, Int.self)
@@ -118,7 +118,7 @@ suite.test("append single elements")
 }
 
 suite.test("initialize buffer with repeated elements")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   var a = Allocation(of: 48, Int.self)
@@ -139,7 +139,7 @@ suite.test("initialize buffer with repeated elements")
 
 suite.test("append repeating negative count")
 .require(.crashTesting)
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   var a = Allocation(of: 4, Int.self)
   a.initialize {
@@ -150,7 +150,7 @@ suite.test("append repeating negative count")
 
 suite.test("append repeating overflow")
 .require(.crashTesting)
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   var a = Allocation(of: 4, Int.self)
   a.initialize {
@@ -161,7 +161,7 @@ suite.test("append repeating overflow")
 }
 
 suite.test("indices property")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let capacity = 4
@@ -177,7 +177,7 @@ suite.test("indices property")
 }
 
 suite.test("IndexingSubscript")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let capacity = 4
@@ -194,7 +194,7 @@ suite.test("IndexingSubscript")
 }
 
 suite.test("deinitialize buffer")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   var a = Allocation(of: 48, Int.self)
@@ -229,7 +229,7 @@ suite.test("deinitialize buffer")
 }
 
 suite.test("InlineArray initialization")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   let i = InlineArray<10, Int> {
@@ -247,7 +247,7 @@ suite.test("InlineArray initialization")
 
 suite.test("InlineArray initialization underflow")
 .require(.crashTesting)
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   expectCrashLater()
@@ -258,7 +258,7 @@ suite.test("InlineArray initialization underflow")
 }
 
 suite.test("InlineArray initialization throws")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   guard #available(SwiftStdlib 6.2, *) else { return }
 
   class I {
@@ -284,7 +284,7 @@ suite.test("InlineArray initialization throws")
 }
 
 suite.test("OutputSpan.withUnsafeMutableBufferPointer")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   let c = 10
   var a = Allocation(of: c, [Int].self)
   a.initialize {
@@ -309,7 +309,7 @@ private func send(_: borrowing some Sendable & ~Copyable & ~Escapable) {}
 private struct NCSendable: ~Copyable, Sendable {}
 
 suite.test("OutputSpan Sendability")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   let buffer = UnsafeMutableBufferPointer<NCSendable>.allocate(capacity: 1)
   defer { buffer.deallocate() }
 
@@ -318,7 +318,7 @@ suite.test("OutputSpan Sendability")
 }
 
 suite.test("Array initialization")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   var a: Array<Int>
 
@@ -341,7 +341,7 @@ suite.test("Array initialization")
 }
 
 suite.test("Array initialization throws")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   class I {
     static var count = 0
     init() { Self.count += 1 }
@@ -378,7 +378,7 @@ suite.test("Array initialization throws")
 
 suite.test("Array initialization overflow")
 .require(.crashTesting)
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   expectCrashLater()
   _ = Array<Int>(capacity: 1) {
@@ -391,7 +391,7 @@ suite.test("Array initialization overflow")
 
 suite.test("Array initialization underflow")
 .require(.crashTesting)
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   expectCrashLater()
   _ = Array<Int>(capacity: -1) {
@@ -401,7 +401,7 @@ suite.test("Array initialization underflow")
 }
 
 suite.test("Array append")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   let base = [0, 1, 2, 3]
   var a = base
@@ -426,7 +426,7 @@ suite.test("Array append")
 }
 
 suite.test("Array append throws")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   class I {
     static var count = 0
     init() { Self.count += 1 }
@@ -457,7 +457,7 @@ suite.test("Array append throws")
 
 suite.test("Array append overflow")
 .require(.crashTesting)
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   expectCrashLater()
   var a: [Int] = []
@@ -471,7 +471,7 @@ suite.test("Array append overflow")
 
 suite.test("Array append underflow")
 .require(.crashTesting)
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   expectCrashLater()
   var a: [Int] = []
@@ -482,7 +482,7 @@ suite.test("Array append underflow")
 }
 
 suite.test("ContiguousArray initialization")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   var a: ContiguousArray<Int>
 
@@ -531,7 +531,7 @@ suite.test("ContiguousArray initialization")
 
 suite.test("ContiguousArray initialization overflow")
 .require(.crashTesting)
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   expectCrashLater()
   _ = ContiguousArray<Int>(capacity: 1) {
@@ -544,7 +544,7 @@ suite.test("ContiguousArray initialization overflow")
 
 suite.test("ContiguousArray initialization underflow")
 .require(.crashTesting)
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   expectCrashLater()
   _ = ContiguousArray<Int>(capacity: -1) {
@@ -554,7 +554,7 @@ suite.test("ContiguousArray initialization underflow")
 }
 
 suite.test("ContiguousArray append")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   let base = [0, 1, 2, 3]
   var a = base
@@ -579,7 +579,7 @@ suite.test("ContiguousArray append")
 }
 
 suite.test("ContiguousArray append throws")
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
   class I {
     static var count = 0
     init() { Self.count += 1 }
@@ -610,7 +610,7 @@ suite.test("ContiguousArray append throws")
 
 suite.test("ContiguousArray append overflow")
 .require(.crashTesting)
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   expectCrashLater()
   var a: [Int] = []
@@ -624,7 +624,7 @@ suite.test("ContiguousArray append overflow")
 
 suite.test("ContiguousArray.append underflow")
 .require(.crashTesting)
-.require(.stdlib_6_2).code {
+.require(.minimumStdlib(.stdlib_6_2)).code {
 
   expectCrashLater()
   var a: [Int] = [1, 2, 3]
